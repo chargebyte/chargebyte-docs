@@ -38,6 +38,10 @@ Currently, the Charge Control Y does not have integrated the `EVerest admin pane
 Please use your development environment to set up your configuration file. Alternatively, you can use a plain text
 editor.
 
+For browser-based configuration on the device, use the :ref:`webui`. Its
+**EVerest Config** page provides access to exposed settings and allows the
+complete configuration file to be downloaded or uploaded.
+
 
 How do I set up OCPP 2.0.1 on Charge Control Y with EVerest?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

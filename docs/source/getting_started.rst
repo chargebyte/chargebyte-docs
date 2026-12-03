@@ -78,6 +78,11 @@ shows the meaning of the LED status indicators:
 
 .. include:: ../../includes/connecting.inc
 
+For browser-based access on Charge Control Y, see :ref:`webui`. It provides
+configuration, firmware updates, and diagnostic functions, including SSH access
+settings. If the device has been reset, follow :ref:`factory_reset` for the
+required setup after the reset.
+
 .. include:: ../../includes/first_fw_update.inc
 
 
@@ -86,6 +91,10 @@ Initial Configuration
 
 Now you are connected to the Charge Control Y and we can take a deeper look at the initial
 configuration.
+
+The :ref:`WebUI <webui>` provides an EVerest Config page for editing exposed
+settings and downloading or uploading the complete configuration file. The
+following steps describe how to inspect and edit the configuration via the shell.
 
 The configuration files of the EVerest charging stack are stored in the directory "/etc/everest".
 EVerest uses the YAML format for the configuration files. EVerest runs as a systemd service that
