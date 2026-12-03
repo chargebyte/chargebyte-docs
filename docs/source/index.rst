@@ -22,7 +22,9 @@ This documentation starts with a short introduction and then goes straight into 
    getting_started
    hardware
    safety_controller
+   webui
    firmware
+   factory_reset
    everest_charging_stack
    development
    troubleshooting
