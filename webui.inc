@@ -36,7 +36,6 @@ prevent EVerest from starting.
    :alt: EVerest Config page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/everest-config.png
 
    Editing and transferring the EVerest configuration.
 
@@ -58,7 +57,6 @@ finished.
    :alt: Safety Controller page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/safety-controller.png
 
    Safety settings for a detected controller.
 
@@ -75,7 +73,6 @@ credentials with the CSMS operator.
    :alt: OCPP Config page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/ocpp-config.png
 
    OCPP connection and security settings.
 
@@ -92,7 +89,6 @@ and protocol data; share them only through approved support channels.
    :alt: PCAP Trace page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/pcap-trace.png
 
    Selecting an interface and recording a network trace.
 
@@ -112,7 +108,6 @@ prerequisites, data scope, and the setup required after the reset.
    :alt: Firmware Update page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/firmware-update.png
 
    Firmware upload, reboot, and factory-reset controls.
 
@@ -129,7 +124,6 @@ Review logs for sensitive information before forwarding them.
    :alt: System Logs page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/system-logs.png
 
    Downloadable files and system-journal extraction.
 
@@ -150,7 +144,6 @@ changing the management interface.
    :alt: Network Configuration page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/network-configuration.png
 
    IPv4 and CAN interface configuration.
 
@@ -167,6 +160,5 @@ does not terminate sessions that are already connected.
    :alt: SSH Configuration page
    :align: center
    :width: 100%
-   :target: ../../includes/_static/images/webui/ssh-configuration.png
 
    SSH service status and root-password controls.
