@@ -13,9 +13,11 @@ EVerest modules.
    platforms. On other platforms, HTTP access on port 80 is blocked by default
    and the WebUI is not available unless it has been enabled separately.
 
-Open the WebUI using the address supplied for the device. On first use, define
-the initial password; afterwards, sign in with the configured credentials. Use
-**Logout** when leaving a shared service computer. Configuration changes can
+Open the WebUI using the address supplied for the device. For example, when
+using the IPv4 fallback address, open http://169.254.12.53/ in your browser.
+On first use, define the initial password; afterwards, sign in with the
+configured credentials. Use **Logout** when leaving a shared service computer.
+Configuration changes can
 restart services or the complete device, so perform maintenance only while the
 charging point is not in use.
 
