@@ -3,6 +3,18 @@
 .. include:: ../../includes/firmware_upgrade.inc
 
 
+Update via the WebUI
+--------------------
+
+On Charge Control Y, firmware images can also be uploaded and installed using
+the **Firmware Update** page of the :ref:`webui`.
+
+The same page provides access to a :ref:`factory_reset`. A factory reset restores
+configuration and operational data to defaults while retaining the installed
+firmware. See that section for prerequisites, affected data, and setup after
+the reset.
+
+
 Partitioning
 ------------
 
