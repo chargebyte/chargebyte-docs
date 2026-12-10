@@ -15,5 +15,6 @@ The following list refers to the current product documentation:
    :maxdepth: 2
 
    Charge Control C User Guide <https://chargebyte-docs.readthedocs.io/projects/everest-charge-control-c>
+   Charge Control V User Guide <https://chargebyte-docs.readthedocs.io/projects/everest-charge-control-v>
    Charge Control Y User Guide <https://chargebyte-docs.readthedocs.io/projects/everest-charge-control-y>
    Charge SOM User Guide <https://chargebyte-docs.readthedocs.io/projects/everest-charge-som>
