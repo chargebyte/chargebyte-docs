@@ -148,7 +148,7 @@ After making sure that the customized software is working on the board, there mi
 
 **Steps:**
 
-#. Download chargebyte's digital certificate found on `our website <https://chargebyte.com/controllers-and-modules/evse-controllers/charge-control-c#downloads>`_ which is used to validate distributed firmware update images.
+#. Download chargebyte's `certificate keyring <_static/files/chargebyte-keyring.pem>`_ to verify the firmware signature.
 #. Use the latest firmware image. How to download the firmware image is described in the section :ref:`download_firmware_images`.
 #. Download and install RAUC tool for the host environment; follow the guide here: https://github.com/rauc/rauc/#user-content-prerequisites . It is also possible, that your Linux distribution already ships with pre-compiled packages which just need to be installed with your package management system. In this case, you can skip this step.
 
@@ -164,19 +164,37 @@ After making sure that the customized software is working on the board, there mi
       cd ..
 
 #. Create your own PKI if you do not have one already (see https://rauc.readthedocs.io/en/latest/advanced.html#security).
-#. Extract the root filesystem image shipped by chargebyte from the firmware update image file. Note that the directory "bundle-staging" will be created, and the content of the firmware update image file will be extracted into it.
+#. Extract the root filesystem image from the firmware update.
+
+   With RAUC 1.15 or later, use the following command to extract the firmware image into
+   ``bundle-staging``. It might happen, that the certificate already expired when you want to
+   extract an older release, so the ``--confopt`` option tells RAUC to check whether the certificates
+   were valid when the image was signed:
 
    .. code-block:: console
 
-      rauc extract --keyring=<chargebyte_certificate>.crt <shipped_firmware>.image bundle-staging
+      rauc extract --confopt=keyring:use-bundle-signing-time=true \
+                   --keyring=./path/to/chargebyte-keyring.pem \
+                   ./path/to/downloaded-firmware.image \
+                   bundle-staging
 
-   .. note::
-      Alternatively, if the above command does not work, you can use the following command:
-       .. code-block:: console
+   With earlier versions of RAUC, omit ``--confopt`` since it was not available yet:
 
-          unsquashfs -d bundle-staging <shipped_firmware>.image
+   .. code-block:: console
 
-      But this will not verify the signature of the firmware image.
+      rauc extract --keyring=./path/to/chargebyte-keyring.pem \
+                   ./path/to/downloaded-firmware.image \
+                   bundle-staging
+
+   .. warning::
+
+      If RAUC is unavailable or reports an expired certificate, you can still extract the image with
+      ``unsquashfs``. This command **does not verify the firmware signature**. Use it only if you
+      have independently verified the authenticity of the image.
+
+      .. code-block:: console
+
+         unsquashfs -d bundle-staging ./path/to/downloaded-firmware.image
 
 #. Mount the ext4 root filesystem image as a loop device.
 

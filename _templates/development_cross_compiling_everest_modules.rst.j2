@@ -15,25 +15,39 @@ The following steps describe how to cross-compile a module for the {{ PLATFORM_N
       sudo apt install build-essential squashfs-tools rauc
       sudo apt install {{ APT_CROSS_MACHINE_SPECIFIC }}
 
-#. Download chargebyte's `digital certificate keyring <_static/files/chargebyte-keyring.pem>`_
-   and use it to extract the root filesystem from the firmware image. The latest firmware images
-   can be found in the `"Releases" section <https://github.com/chargebyte/meta-chargebyte-everest/releases>`_
-   of chargebyte's Yocto EVerest meta-layer.
+#. Download chargebyte's `certificate keyring <_static/files/chargebyte-keyring.pem>`_ and the latest
+   firmware image for your platform from the `meta-chargebyte-everest releases page
+   <https://github.com/chargebyte/meta-chargebyte-everest/releases>`_.
+
+   With RAUC 1.15 or later, use the following command to extract the firmware image into
+   ``bundle-staging``. It might happen, that the certificate already expired when you want to
+   extract an older release, so the ``--confopt`` option tells RAUC to check whether the certificates
+   were valid when the image was signed:
 
    .. code-block:: console
 
-      rauc extract --keyring=./path/to/chargebyte-keyring.pem ./path/to/downloaded-firmware.image bundle-staging
+      rauc extract --confopt=keyring:use-bundle-signing-time=true \
+                   --keyring=./path/to/chargebyte-keyring.pem \
+                   ./path/to/downloaded-firmware.image \
+                   bundle-staging
 
-   .. note::
+   With earlier versions of RAUC, omit ``--confopt`` since it was not available yet:
 
-      Alternatively, if the above command does not work (e.g. RAUC is not available on your host system),
-      you can use the following command:
+   .. code-block:: console
 
-       .. code-block:: console
+      rauc extract --keyring=./path/to/chargebyte-keyring.pem \
+                   ./path/to/downloaded-firmware.image \
+                   bundle-staging
 
-          unsquashfs -d bundle-staging ./path/to/downloaded-firmware.image
+   .. warning::
 
-      However, this will not verify the signature of the firmware image.
+      If RAUC is unavailable or reports an expired certificate, you can still extract the image with
+      ``unsquashfs``. This command **does not verify the firmware signature**. Use it only if you
+      have independently verified the authenticity of the image.
+
+      .. code-block:: console
+
+         unsquashfs -d bundle-staging ./path/to/downloaded-firmware.image
 
 #. The extracted update image file contains an ext4 root filesystem image tailored for the {{ PLATFORM_NAME }} platform.
    This must be mounted as a loop device. A read-only mount is recommended and sufficient here:
